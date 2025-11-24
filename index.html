@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plano de Ação Estratégico - Meta R$ 1.5M</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cor-principal: #FF6B35;
+            --cor-secundaria: #FF8C42;
+            --cor-sucesso: #34c759;
+            --cor-aviso: #ff9500;
+            --cor-critico: #ff3b30;
+            --cor-texto: #1d1d1f;
+            --cor-cinza: #8e8e93;
+            --cor-fundo: #f5f5f7;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: var(--cor-texto);
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, var(--cor-principal) 0%, var(--cor-secundaria) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -3px;
+            animation: fadeInUp 1s ease;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .hero .subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            opacity: 0.95;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.2s backwards;
+        }
+
+        .meta-display {
+            font-size: clamp(2rem, 5vw, 4rem);
+            font-weight: 700;
+            margin: 30px 0;
+            padding: 30px 60px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 1s ease 0.4s backwards;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* SECTIONS */
+        .section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-dark {
+            background: var(--cor-fundo);
+        }
+
+        .section-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            text-align: center;
+            color: var(--cor-cinza);
+            margin-bottom: 60px;
+            font-weight: 400;
+        }
+
+        /* MÉTRICAS */
+        .metricas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .metrica-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .metrica-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+        }
+
+        .metrica-label {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--cor-cinza);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .metrica-value {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: var(--cor-texto);
+        }
+
+        .metrica-value.success { color: var(--cor-sucesso); }
+        .metrica-value.warning { color: var(--cor-aviso); }
+        .metrica-value.critical { color: var(--cor-critico); }
+
+        /* PROGRESS BAR */
+        .progress-container {
+            margin: 60px 0;
+            padding: 40px;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .progress-label {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 50px;
+            background: #e8e8ed;
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 25px;
+            color: white;
+            font-weight: 700;
+            font-size: 1.3rem;
+            transition: width 2s ease;
+            animation: fillProgress 2s ease;
+        }
+
+        @keyframes fillProgress {
+            from { width: 0; }
+        }
+
+        /* RANKING CARDS */
+        .ranking-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .ranking-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ranking-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+        }
+
+        .ranking-card.success::before {
+            background: var(--cor-sucesso);
+        }
+
+        .ranking-card.critical::before {
+            background: var(--cor-critico);
+        }
+
+        .ranking-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .ranking-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+        }
+
+        .ranking-name {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .ranking-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .status-badge.success {
+            background: var(--cor-sucesso);
+            color: white;
+        }
+
+        .status-badge.critical {
+            background: var(--cor-critico);
+            color: white;
+        }
+
+        .ranking-falta {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid var(--cor-fundo);
+            font-size: 1.1rem;
+        }
+
+        .ranking-falta strong {
+            color: var(--cor-critico);
+        }
+
+        .ranking-propostas {
+            margin-top: 15px;
+            padding: 15px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 15px;
+            font-weight: 600;
+            color: var(--cor-principal);
+        }
+
+        /* POTENCIAL SECTION */
+        .potencial-section {
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            color: white;
+            border-radius: 40px;
+            padding: 80px 40px;
+            margin: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .potencial-section::before {
+            content: '💰';
+            position: absolute;
+            font-size: 20rem;
+            opacity: 0.05;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .potencial-section h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .potencial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .potencial-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .potencial-card:hover {
+            transform: scale(1.05);
+            background: rgba(255,255,255,0.25);
+        }
+
+        .potencial-card h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .potencial-numero {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 20px 0;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .potencial-valor {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 15px;
+            opacity: 0.95;
+        }
+
+        .potencial-ticket {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .potencial-destaque {
+            margin-top: 60px;
+            padding: 50px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .potencial-destaque h3 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 30px;
+        }
+
+        .potencial-destaque .valor-total {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            margin: 30px 0;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        /* PROJEÇÕES */
+        .projecao-box {
+            background: white;
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border-left: 8px solid var(--cor-critico);
+        }
+
+        .projecao-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            color: var(--cor-critico);
+        }
+
+        .projecao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .projecao-item {
+            text-align: center;
+            padding: 30px;
+            background: var(--cor-fundo);
+            border-radius: 20px;
+        }
+
+        .projecao-item .label {
+            font-size: 0.9rem;
+            color: var(--cor-cinza);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .projecao-item .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--cor-principal);
+        }
+
+        .projecao-explicacao {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-top: 30px;
+            border-left: 4px solid var(--cor-principal);
+        }
+
+        .projecao-explicacao p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* TIMELINE */
+        .timeline {
+            position: relative;
+            padding: 60px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--cor-principal), var(--cor-secundaria));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            gap: 40px;
+            margin-bottom: 80px;
+            align-items: center;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content:first-child {
+            order: 3;
+        }
+
+        .timeline-item:nth-child(even) .timeline-icon {
+            order: 2;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content:last-child {
+            order: 1;
+            text-align: right;
+        }
+
+        .timeline-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: 800;
+            box-shadow: 0 10px 40px rgba(255, 107, 53, 0.4);
+            position: relative;
+            z-index: 2;
+        }
+
+        .timeline-icon.critical {
+            background: var(--cor-critico);
+            box-shadow: 0 10px 40px rgba(255, 59, 48, 0.4);
+        }
+
+        .timeline-icon.warning {
+            background: var(--cor-aviso);
+            box-shadow: 0 10px 40px rgba(255, 149, 0, 0.4);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .timeline-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .timeline-content li {
+            padding: 12px 0;
+            padding-left: 35px;
+            position: relative;
+            font-size: 1.1rem;
+        }
+
+        .timeline-content li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--cor-sucesso);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .timeline-content .meta-dia {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 140, 66, 0.1));
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            font-weight: 700;
+            border-left: 4px solid var(--cor-principal);
+        }
+
+        /* PLANO INDIVIDUAL */
+        .plano-individual {
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            margin: 40px 0;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--cor-principal);
+        }
+
+        .plano-individual.success {
+            border-top-color: var(--cor-sucesso);
+        }
+
+        .plano-individual.critical {
+            border-top-color: var(--cor-critico);
+        }
+
+        .plano-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .plano-header h3 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+        }
+
+        .plano-status {
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .plano-status.success {
+            background: var(--cor-sucesso);
+            color: white;
+        }
+
+        .plano-status.critical {
+            background: var(--cor-critico);
+            color: white;
+        }
+
+        .plano-situacao {
+            background: var(--cor-fundo);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            font-size: 1.2rem;
+        }
+
+        .plano-acoes {
+            display: grid;
+            gap: 20px;
+        }
+
+        .plano-acao-item {
+            display: flex;
+            align-items: start;
+            gap: 20px;
+            padding: 25px;
+            background: var(--cor-fundo);
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .plano-acao-item:hover {
+            transform: translateX(10px);
+        }
+
+        .plano-acao-icon {
+            font-size: 2rem;
+            min-width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            color: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .plano-acao-icon.urgente {
+            background: var(--cor-critico);
+        }
+
+        .plano-acao-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .plano-acao-content p {
+            color: var(--cor-cinza);
+            line-height: 1.6;
+        }
+
+        /* CENÁRIOS */
+        .cenarios-table {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            margin: 60px 0;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria));
+            color: white;
+        }
+
+        th, td {
+            padding: 20px;
+            text-align: left;
+            border-bottom: 2px solid var(--cor-fundo);
+        }
+
+        th {
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            font-size: 1.1rem;
+        }
+
+        tr:hover {
+            background: var(--cor-fundo);
+        }
+
+        .cenario-nome {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .cenario-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .cenario-status.success {
+            background: var(--cor-sucesso);
+            color: white;
+        }
+
+        .cenario-status.warning {
+            background: var(--cor-aviso);
+            color: white;
+        }
+
+        /* TÁTICAS */
+        .taticas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .tatica-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .tatica-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .tatica-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .tatica-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+            color: var(--cor-principal);
+        }
+
+        .tatica-card p {
+            color: var(--cor-cinza);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* CTA FINAL */
+        .cta-final {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            color: white;
+            padding: 120px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-final::before {
+            content: '🚀';
+            position: absolute;
+            font-size: 25rem;
+            opacity: 0.03;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .cta-final h2 {
+            font-size: clamp(3rem, 6vw, 5rem);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-final p {
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            opacity: 0.9;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-final .frase-motivacional {
+            margin-top: 60px;
+            padding: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.1);
+            font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item {
+                grid-template-columns: 80px 1fr;
+                gap: 20px;
+            }
+
+            .timeline-item .timeline-content:first-child {
+                display: none;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content:last-child {
+                order: 2;
+                text-align: left;
+            }
+
+            .timeline-icon {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .section { padding: 60px 20px; }
+            .plano-individual { padding: 30px 20px; }
+        }
+
+        /* ANIMAÇÕES */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SCROLL SUAVE */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* LOADING ANIMATION */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>🎯 PLANO DE AÇÃO</h1>
+            <p class="subtitle">Última Semana para Atingir a Meta</p>
+            <div class="meta-display">META: R$ 1.500.000</div>
+            <div class="meta-display" style="font-size: 2.5rem;">78,41% Concluído</div>
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('situacao').scrollIntoView()">↓</div>
+    </section>
+
+    <!-- SITUAÇÃO ATUAL -->
+    <section class="section" id="situacao">
+        <h2 class="section-title">Situação Atual</h2>
+        <p class="section-subtitle">Panorama Geral da Equipe no Mês</p>
+
+        <div class="metricas-grid">
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Meta Total</div>
+                <div class="metrica-value">R$ 1,5M</div>
+            </div>
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Realizado</div>
+                <div class="metrica-value success">R$ 1,18M</div>
+            </div>
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Falta</div>
+                <div class="metrica-value critical">R$ 324K</div>
+            </div>
+            <div class="metrica-card fade-in">
+                <div class="metrica-label">Dias Restantes</div>
+                <div class="metrica-value warning">5 dias</div>
+            </div>
+        </div>
+
+        <div class="progress-container fade-in">
+            <div class="progress-label">Progresso da Meta</div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 78.41%;">78,41%</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESUMO DAS 3 SEMANAS -->
+    <section class="section section-dark">
+        <h2 class="section-title">Resumo das Últimas 3 Semanas</h2>
+        <p class="section-subtitle">Performance Histórica da Equipe</p>
+
+        <!-- Totais da Equipe -->
+        <div style="background: white; border-radius: 30px; padding: 50px; margin-bottom: 50px; box-shadow: 0 20px 60px rgba(0,0,0,0.1);">
+            <h3 style="font-size: 2.5rem; margin-bottom: 40px; text-align: center; color: var(--cor-principal);">📊 Totais da Equipe (3 semanas)</h3>
+            
+            <div class="metricas-grid" style="margin: 0;">
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Anúncios</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">1.393</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Números</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">978</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Discadas</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">1.285</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Atendidas</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">438</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Agendamentos</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">83</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Visitas</div>
+                    <div class="metrica-value" style="color: var(--cor-principal);">37</div>
+                </div>
+                <div class="metrica-card" style="box-shadow: none; border: 2px solid var(--cor-fundo);">
+                    <div class="metrica-label">Fechamentos</div>
+                    <div class="metrica-value success">6</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Performance Individual -->
+        <h3 style="font-size: 2rem; margin-bottom: 40px; text-align: center;">Performance Individual (3 semanas)</h3>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;">
+            <!-- BEATRIZ -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-principal); border-bottom: 3px solid var(--cor-principal); padding-bottom: 15px;">BEATRIZ</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">312</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Discadas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">347</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Atendidas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">97</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">18</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-sucesso);">12</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-sucesso);">2</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>4,0</strong> visitas | <strong>0,67</strong> fechamentos</div>
+                </div>
+            </div>
+
+            <!-- RAFAEL -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-principal); border-bottom: 3px solid var(--cor-principal); padding-bottom: 15px;">RAFAEL</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">454</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Discadas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">298</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Atendidas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">131</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">27</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-sucesso);">14</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-sucesso);">2</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>4,7</strong> visitas | <strong>0,67</strong> fechamentos</div>
+                </div>
+            </div>
+
+            <!-- ISLA -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-principal); border-bottom: 3px solid var(--cor-principal); padding-bottom: 15px;">ISLA</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">366</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Discadas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">440</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Atendidas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">128</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">19</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-aviso);">5</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-aviso);">1</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>1,7</strong> visitas | <strong>0,33</strong> fechamentos</div>
+                </div>
+            </div>
+
+            <!-- JULIA -->
+            <div class="fade-in" style="background: white; border-radius: 25px; padding: 40px; box-shadow: 0 10px 40px rgba(0,0,0,0.08);">
+                <h4 style="font-size: 1.8rem; margin-bottom: 25px; color: var(--cor-principal); border-bottom: 3px solid var(--cor-principal); padding-bottom: 15px;">JULIA</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Anúncios</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">261</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Discadas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">200</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Atendidas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">82</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Agendamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700;">19</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Visitas</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-aviso);">6</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 5px;">Fechamentos</div>
+                        <div style="font-size: 1.8rem; font-weight: 700; color: var(--cor-aviso);">1</div>
+                    </div>
+                </div>
+                <div style="margin-top: 25px; padding-top: 20px; border-top: 2px solid var(--cor-fundo);">
+                    <div style="font-size: 0.9rem; color: var(--cor-cinza); margin-bottom: 8px;">Média Semanal</div>
+                    <div style="font-size: 1.1rem;"><strong>2,0</strong> visitas | <strong>0,33</strong> fechamentos</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insights -->
+        <div style="background: linear-gradient(135deg, var(--cor-principal), var(--cor-secundaria)); color: white; border-radius: 25px; padding: 50px; margin-top: 50px;">
+            <h3 style="font-size: 2rem; margin-bottom: 30px; text-align: center;">💡 Insights das 3 Semanas</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; text-align: center;">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🏆</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">Beatriz e Rafael</div>
+                    <p style="opacity: 0.9;">Líderes consistentes: 2 fechamentos cada nas últimas 3 semanas</p>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 10px;">📈</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">Isla</div>
+                    <p style="opacity: 0.9;">Maior volume de discadas (440), mas precisa melhorar conversão em visitas</p>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🎯</div>
+                    <div style="font-size: 1.5rem; font-weight: 700; margin-bottom: 10px;">Julia</div>
+                    <p style="opacity: 0.9;">Melhor aproveitamento de números captados, foco em aumentar visitas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RANKING INDIVIDUAL -->
+    <section class="section section-dark">
+        <h2 class="section-title">Desempenho Individual</h2>
+        <p class="section-subtitle">Ranking de Vendas do Mês</p>
+
+        <div class="ranking-grid">
+            <div class="ranking-card success fade-in">
+                <div class="ranking-icon">🥇</div>
+                <div class="ranking-name">RAFAEL</div>
+                <div class="ranking-value">R$ 451.641</div>
+                <div class="status-badge success">✅ META BATIDA</div>
+                <div class="ranking-falta">
+                    <strong>120,44%</strong> da meta atingida
+                </div>
+                <div class="ranking-propostas">
+                    💼 4 propostas abertas<br>
+                    Ticket médio: R$ 200.000<br>
+                    <strong>Potencial: R$ 800.000</strong>
+                </div>
+            </div>
+
+            <div class="ranking-card success fade-in">
+                <div class="ranking-icon">🥈</div>
+                <div class="ranking-name">BEATRIZ</div>
+                <div class="ranking-value">R$ 439.779</div>
+                <div class="status-badge success">✅ META BATIDA</div>
+                <div class="ranking-falta">
+                    <strong>117,27%</strong> da meta atingida
+                </div>
+                <div class="ranking-propostas">
+                    💼 1 proposta aberta<br>
+                    Ticket: R$ 118.000
+                </div>
+            </div>
+
+            <div class="ranking-card critical fade-in">
+                <div class="ranking-icon">🥉</div>
+                <div class="ranking-name">JULIA</div>
+                <div class="ranking-value">R$ 166.057</div>
+                <div class="status-badge critical">🚨 CRÍTICO</div>
+                <div class="ranking-falta">
+                    <strong>44,28%</strong> da meta<br>
+                    Falta: <strong>R$ 208.943</strong>
+                </div>
+                <div class="ranking-propostas">
+                    💼 2 propostas abertas<br>
+                    Ticket médio: R$ 145.000<br>
+                    <strong>Potencial: R$ 290.000</strong>
+                </div>
+            </div>
+
+            <div class="ranking-card critical fade-in">
+                <div class="ranking-icon">4️⃣</div>
+                <div class="ranking-name">ISLA</div>
+                <div class="ranking-value">R$ 118.612</div>
+                <div class="status-badge critical">🚨 CRÍTICO</div>
+                <div class="ranking-falta">
+                    <strong>31,63%</strong> da meta<br>
+                    Falta: <strong>R$ 256.388</strong>
+                </div>
+                <div class="ranking-propostas">
+                    💼 1 proposta aberta<br>
+                    Ticket: R$ 118.000
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POTENCIAL IMEDIATO -->
+    <section class="section">
+        <div class="potencial-section fade-in">
+            <h2>💰 Potencial Imediato</h2>
+            <p style="font-size: 1.8rem; opacity: 0.95;">8 Propostas em Negociação</p>
+
+            <div class="potencial-grid">
+                <div class="potencial-card">
+                    <h3>BEATRIZ</h3>
+                    <div class="potencial-numero">1</div>
+                    <p>proposta aberta</p>
+                    <div class="potencial-valor">R$ 118.000</div>
+                    <div class="potencial-ticket">Ticket: R$ 118k</div>
+                </div>
+
+                <div class="potencial-card pulse">
+                    <h3>RAFAEL</h3>
+                    <div class="potencial-numero">4</div>
+                    <p>propostas abertas</p>
+                    <div class="potencial-valor">R$ 800.000</div>
+                    <div class="potencial-ticket">Ticket médio: R$ 200k</div>
+                </div>
+
+                <div class="potencial-card">
+                    <h3>ISLA</h3>
+                    <div class="potencial-numero">1</div>
+                    <p>proposta aberta</p>
+                    <div class="potencial-valor">R$ 118.000</div>
+                    <div class="potencial-ticket">Ticket: R$ 118k</div>
+                </div>
+
+                <div class="potencial-card">
+                    <h3>JULIA</h3>
+                    <div class="potencial-numero">2</div>
+                    <p>propostas abertas</p>
+                    <div class="potencial-valor">R$ 290.000</div>
+                    <div class="potencial-ticket">Ticket médio: R$ 145k</div>
+                </div>
+            </div>
+
+            <div class="potencial-destaque">
+                <h3>🎯 Se TODAS as propostas fecharem:</h3>
+                <div class="valor-total">R$ 2.502.091</div>
+                <div style="font-size: 2.5rem; font-weight: 800; margin-top: 20px;">
+                    = 167% da meta! ✅
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJEÇÕES ISLA -->
+    <section class="section section-dark">
+        <h2 class="section-title">Projeções Detalhadas</h2>
+        <p class="section-subtitle">O que precisa ser feito para atingir a meta</p>
+
+        <div class="projecao-box fade-in">
+            <h3>🎯 ISLA - Plano para Atingir a Meta</h3>
+            
+            <div style="background: rgba(255, 59, 48, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; border-left: 4px solid var(--cor-critico);">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--cor-critico); margin-bottom: 15px;">
+                    Situação: Falta R$ 256.388 | 1 proposta aberta (R$ 118.000)
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    <strong>Se fechar a proposta:</strong> Faltarão R$ 138.388<br>
+                    <strong>Necessário:</strong> Mais 1-2 vendas de novos clientes
+                </p>
+            </div>
+
+            <h4 style="font-size: 1.8rem; margin: 30px 0 20px 0; color: var(--cor-principal);">📊 Meta Semanal (5 dias):</h4>
+            
+            <div class="projecao-grid">
+                <div class="projecao-item">
+                    <div class="label">Fechamentos</div>
+                    <div class="value">1-2</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Visitas</div>
+                    <div class="value">6</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Agendamentos</div>
+                    <div class="value">22</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Ligações Atendidas</div>
+                    <div class="value">150</div>
+                </div>
+                <div class="projecao-item">
+                    <div class="label">Discadas</div>
+                    <div class="value">516</div>
+                </div>
+            </div>
+
+            <div class="projecao-explicacao">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--cor-principal);">📈 Como chegamos nesses números:</h4>
+                <p><strong>Baseado no seu histórico das últimas 3 semanas:</strong></p>
+                <p>• Taxa de conversão visita → fechamento: <strong>20%</strong> (você precisa de 6 visitas para 1-2 fechamentos)</p>
+                <p>• Taxa de conversão agendamento → visita: <strong>26%</strong> (22 agendamentos para 6 visitas)</p>
+                <p>• Taxa de conversão atendida → agendamento: <strong>15%</strong> (150 atendidas para 22 agendamentos)</p>
+                <p>• Taxa de conversão discada → atendida: <strong>29%</strong> (516 discadas para 150 atendidas)</p>
+                
+                <div style="background: white; padding: 20px; border-radius: 15px; margin-top: 20px;">
+                    <p style="font-size: 1.2rem; font-weight: 700; color: var(--cor-principal); margin-bottom: 10px;">
+                        🎯 META DIÁRIA PARA ISLA:
+                    </p>
+                    <p>• <strong>103 discadas por dia</strong> (manhã: 50 | tarde: 53)</p>
+                    <p>• <strong>30 atendidas por dia</strong></p>
+                    <p>• <strong>4-5 agendamentos por dia</strong></p>
+                    <p>• <strong>1-2 visitas por dia</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="projecao-box fade-in">
+            <h3>🎯 JULIA - Plano para Atingir a Meta</h3>
+            
+            <div style="background: rgba(52, 199, 89, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; border-left: 4px solid var(--cor-sucesso);">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 15px;">
+                    ✅ EXCELENTE SITUAÇÃO!
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    <strong>Situação:</strong> Falta R$ 208.943 | 2 propostas abertas (R$ 290.000)<br>
+                    <strong>Se fechar as 2 propostas:</strong> Você atinge <strong>122% da meta!</strong> 🎉
+                </p>
+            </div>
+
+            <div class="projecao-explicacao">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--cor-sucesso);">💡 Estratégia para Julia:</h4>
+                <p><strong style="font-size: 1.3rem;">FOCO TOTAL nas 2 propostas abertas!</strong></p>
+                <p>• Ligar para ambos os clientes HOJE</p>
+                <p>• Preparar 3 opções de entrada/parcelas para cada um</p>
+                <p>• Garantir que a visita agendada FECHE</p>
+                <p>• Não precisa prospectar tanto - seu foco é <strong>CONVERTER</strong></p>
+                
+                <div style="background: white; padding: 20px; border-radius: 15px; margin-top: 20px;">
+                    <p style="font-size: 1.2rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 10px;">
+                        🏆 VANTAGEM DE JULIA:
+                    </p>
+                    <p>• Melhor taxa de conversão da equipe: <strong>7,14%</strong></p>
+                    <p>• Você só precisa executar bem as propostas que já tem!</p>
+                    <p>• Backup: Se 1 proposta cair, faça follow-up agressivo de leads antigos para garantir 1 venda extra</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="projecao-box fade-in" style="border-left-color: var(--cor-sucesso);">
+            <h3 style="color: var(--cor-sucesso);">🎯 BEATRIZ - Plano para Maximizar Resultados</h3>
+            
+            <div style="background: rgba(52, 199, 89, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; border-left: 4px solid var(--cor-sucesso);">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 15px;">
+                    ✅ META JÁ BATIDA - 117,27%
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    <strong>Situação:</strong> R$ 439.779 realizados | 1 proposta aberta (R$ 118.000)<br>
+                    <strong>Oportunidade:</strong> Ganhar sobras e aumentar ainda mais os resultados!
+                </p>
+            </div>
+
+            <h4 style="font-size: 1.8rem; margin: 30px 0 20px 0; color: var(--cor-sucesso);">📊 Plano para Vendas Extras:</h4>
+            
+            <div style="background: white; padding: 30px; border-radius: 20px; margin-bottom: 30px;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 20px;">
+                    <strong>Seu histórico (3 semanas):</strong><br>
+                    • 2 fechamentos com 12 visitas = Taxa de conversão de <strong>16,7%</strong><br>
+                    • Média de 4 visitas por semana<br>
+                    • <strong>Melhor taxa de agendamento → visita da equipe: 83,33%!</strong>
+                </p>
+                
+                <div style="background: rgba(52, 199, 89, 0.1); padding: 25px; border-radius: 15px; border-left: 4px solid var(--cor-sucesso);">
+                    <h5 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--cor-sucesso);">🎯 Objetivo: +2 vendas extras esta semana</h5>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Para conseguir 2 vendas extras:</strong><br>
+                        • Precisará de aproximadamente <strong>12 visitas</strong> (baseado na sua taxa de 16,7%)<br>
+                        • Meta diária: <strong>2-3 visitas por dia</strong><br>
+                        • Com sua excelente conversão de agendamentos, você consegue!
+                    </p>
+                </div>
+            </div>
+
+            <div class="projecao-explicacao" style="border-left-color: var(--cor-sucesso);">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--cor-sucesso);">💡 Estratégia para Beatriz:</h4>
+                <p><strong style="font-size: 1.2rem;">1. Fechar a proposta aberta (R$ 118k) = R$ 557.779 (149%)</strong></p>
+                <p>• Ligar HOJE e agendar visita presencial</p>
+                <p>• Esta é prioridade #1</p>
+                
+                <p style="margin-top: 20px;"><strong style="font-size: 1.2rem;">2. Prospectar para +1-2 vendas extras</strong></p>
+                <p>• Trabalhar follow-up de leads antigos</p>
+                <p>• Usar sua força: conversão de agendamento em visita (83%!)</p>
+                <p>• Meta: 2-3 visitas por dia nos próximos 5 dias</p>
+                <p>• Potencial de ganhar sobras e ultrapassar ainda mais a meta</p>
+                
+                <div style="background: white; padding: 20px; border-radius: 15px; margin-top: 20px;">
+                    <p style="font-size: 1.2rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 10px;">
+                        🏆 POTENCIAL DE BEATRIZ:
+                    </p>
+                    <p>• Se fechar proposta + 2 vendas extras = <strong>R$ 793.779 (212% da meta!)</strong></p>
+                    <p>• Você pode ser a CAMPEÃ do mês!</p>
+                    <p>• Sua força é conseguir que as pessoas venham para visita presencial</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="projecao-box fade-in" style="border-left-color: var(--cor-sucesso);">
+            <h3 style="color: var(--cor-sucesso);">🎯 RAFAEL - Plano para Maximizar Resultados</h3>
+            
+            <div style="background: rgba(52, 199, 89, 0.1); padding: 25px; border-radius: 15px; margin-bottom: 30px; border-left: 4px solid var(--cor-sucesso);">
+                <p style="font-size: 1.3rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 15px;">
+                    ✅ META JÁ BATIDA - 120,44%
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    <strong>Situação:</strong> R$ 451.641 realizados | <strong>4 propostas abertas (R$ 800.000!)</strong><br>
+                    <strong>Oportunidade GIGANTE:</strong> Se fechar todas = R$ 1.251.641 (334% da meta!)
+                </p>
+            </div>
+
+            <h4 style="font-size: 1.8rem; margin: 30px 0 20px 0; color: var(--cor-sucesso);">📊 Plano de Alta Performance:</h4>
+            
+            <div style="background: white; padding: 30px; border-radius: 20px; margin-bottom: 30px;">
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 20px;">
+                    <strong>Seu histórico (3 semanas):</strong><br>
+                    • 2 fechamentos com 14 visitas = Taxa de conversão de <strong>14,3%</strong><br>
+                    • Média de 4,7 visitas por semana<br>
+                    • <strong>Maior volume de agendamentos: 27 em 3 semanas</strong>
+                </p>
+                
+                <div style="background: rgba(255, 107, 53, 0.1); padding: 25px; border-radius: 15px; border-left: 4px solid var(--cor-principal);">
+                    <h5 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--cor-principal);">🎯 Objetivo: Fechar as 4 propostas de R$ 200k cada</h5>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        <strong>Desafio:</strong> Propostas de alto valor exigem mais trabalho<br>
+                        <strong>Baseado na sua taxa:</strong><br>
+                        • Para 4 fechamentos, precisaria teoricamente de <strong>28 visitas</strong><br>
+                        • MAS você já tem as 4 propostas abertas!<br>
+                        • <strong>Foco total: CONVERTER essas 4 propostas</strong>
+                    </p>
+                </div>
+            </div>
+
+            <div class="projecao-explicacao" style="border-left-color: var(--cor-sucesso);">
+                <h4 style="font-size: 1.4rem; margin-bottom: 15px; color: var(--cor-sucesso);">💡 Estratégia para Rafael:</h4>
+                <p><strong style="font-size: 1.3rem;">Suas 4 propostas de R$ 200k são a CHAVE desta semana!</strong></p>
+                
+                <p style="margin-top: 20px;"><strong>Plano de Ataque:</strong></p>
+                <p>• <strong>HOJE:</strong> Ligar para todas as 4 propostas</p>
+                <p>• Preparar apresentações especiais para cada uma (propostas de alto valor merecem tratamento VIP)</p>
+                <p>• Ter 3 opções de condições prontas para cada cliente</p>
+                <p>• Agendar visitas presenciais para esta semana</p>
+                
+                <p style="margin-top: 20px;"><strong>Diferencial para Alto Valor:</strong></p>
+                <p>• Cliente de R$ 200k precisa de mais atenção e detalhes</p>
+                <p>• Ter simulações completas e profissionais</p>
+                <p>• Mostrar diferenciais e benefícios exclusivos</p>
+                <p>• Follow-up constante (ligar a cada 2 dias)</p>
+                
+                <div style="background: white; padding: 20px; border-radius: 15px; margin-top: 20px;">
+                    <p style="font-size: 1.2rem; font-weight: 700; color: var(--cor-sucesso); margin-bottom: 10px;">
+                        🚀 POTENCIAL DE RAFAEL:
+                    </p>
+                    <p><strong>Cenário 1:</strong> 2 de 4 fecham = R$ 851.641 (227% da meta)</p>
+                    <p><strong>Cenário 2:</strong> 3 de 4 fecham = R$ 1.051.641 (280% da meta)</p>
+                    <p><strong>Cenário 3:</strong> 4 de 4 fecham = <strong>R$ 1.251.641 (334% da meta!)</strong></p>
+                    <p style="margin-top: 15px; font-size: 1.1rem;"><strong>Você pode fazer história neste mês!</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CENÁRIOS POSSÍVEIS -->
+    <section class="section">
+        <h2 class="section-title">Cenários Possíveis</h2>
+        <p class="section-subtitle">Projeções Baseadas nas Propostas Abertas</p>
+
+        <div class="cenarios-table fade-in">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cenário</th>
+                        <th>Propostas Fechadas</th>
+                        <th>Valor</th>
+                        <th>Total</th>
+                        <th>% Meta</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="cenario-nome">🎯 OTIMISTA</td>
+                        <td>8/8 (100%)</td>
+                        <td>R$ 1.326.000</td>
+                        <td><strong>R$ 2.502.091</strong></td>
+                        <td><strong style="color: var(--cor-sucesso);">167%</strong></td>
+                        <td><span class="cenario-status success">✅ META++</span></td>
+                    </tr>
+                    <tr>
+                        <td class="cenario-nome">😊 REALISTA</td>
+                        <td>6/8 (75%)</td>
+                        <td>R$ 995.000</td>
+                        <td><strong>R$ 2.171.091</strong></td>
+                        <td><strong style="color: var(--cor-sucesso);">145%</strong></td>
+                        <td><span class="cenario-status success">✅ META+</span></td>
+                    </tr>
+                    <tr>
+                        <td class="cenario-nome">🤔 MODERADO</td>
+                        <td>5/8 (63%)</td>
+                        <td>R$ 830.000</td>
+                        <td><strong>R$ 2.006.091</strong></td>
+                        <td><strong style="color: var(--cor-sucesso);">134%</strong></td>
+                        <td><span class="cenario-status success">✅ META</span></td>
+                    </tr>
+                    <tr>
+                        <td class="cenario-nome">⚠️ CONSERVADOR</td>
+                        <td>3/8 (38%)</td>
+                        <td>R$ 498.000</td>
+                        <td><strong>R$ 1.674.091</strong></td>
+                        <td><strong style="color: var(--cor-sucesso);">112%</strong></td>
+                        <td><span class="cenario-status success">✅ META</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background: white; border-radius: 25px; padding: 50px; margin-top: 40px; border-left: 8px solid var(--cor-principal);">
+            <h3 style="font-size: 2rem; margin-bottom: 20px; color: var(--cor-principal);">💡 Análise</h3>
+            <p style="font-size: 1.3rem; line-height: 1.8; color: var(--cor-texto);">
+                Com as 8 propostas abertas (total de R$ 1.326.000), mesmo no cenário <strong>mais conservador</strong> 
+                (apenas 38% das propostas fechadas), já atingimos <strong>112% da meta!</strong> 
+                <br><br>
+                <strong style="color: var(--cor-sucesso);">A META ESTÁ GARANTIDA SE EXECUTARMOS BEM!</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- PLANO SEMANAL -->
+    <section class="section section-dark">
+        <h2 class="section-title">Plano da Semana</h2>
+        <p class="section-subtitle">Segunda a Sábado - Ações Dia a Dia</p>
+
+        <div class="timeline">
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>🔥 Segunda (HOJE)</h3>
+                    <p style="font-weight: 700; color: var(--cor-critico); margin-bottom: 15px;">Dia de Reativação</p>
+                    <ul>
+                        <li>08h45: Reunião rápida (15 min)</li>
+                        <li>09h-12h: Ligar para TODAS as 8 propostas</li>
+                        <li>12h-14h: HORÁRIO NOBRE - 20-30 ligações</li>
+                        <li>14h-18h: Agendar visitas presenciais terça/quarta</li>
+                        <li>18h-20h: HORÁRIO NOBRE - Leads inativos</li>
+                    </ul>
+                    <div class="meta-dia">
+                        🎯 META: Fechar pelo menos 2 das 8 propostas
+                    </div>
+                </div>
+                <div class="timeline-icon critical">SEG</div>
+                <div class="timeline-content"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content"></div>
+                <div class="timeline-icon">TER</div>
+                <div class="timeline-content">
+                    <h3>💼 Terça</h3>
+                    <p style="font-weight: 700; color: var(--cor-principal); margin-bottom: 15px;">Dia de Conversão</p>
+                    <ul>
+                        <li>09h-12h: Atender visitas agendadas ontem</li>
+                        <li>12h-14h: Follow-up + prospecção</li>
+                        <li>14h-18h: Agendar visitas presenciais para quarta/quinta</li>
+                        <li>18h-20h: Prospecção intensiva</li>
+                    </ul>
+                    <div class="meta-dia">
+                        🎯 META: 2-3 fechamentos
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>📊 Quarta</h3>
+                    <p style="font-weight: 700; color: var(--cor-principal); margin-bottom: 15px;">Avaliação</p>
+                    <ul>
+                        <li>09h-12h: Atender visitas presenciais</li>
+                        <li>14h: AVALIAR PROGRESSO</li>
+                        <li>14h-18h: Ajustar estratégia se necessário</li>
+                        <li>18h-20h: Recuperar leads frios</li>
+                    </ul>
+                    <div class="meta-dia">
+                        🎯 META: Reavaliar e ajustar rota
+                    </div>
+                </div>
+                <div class="timeline-icon">QUA</div>
+                <div class="timeline-content"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content"></div>
+                <div class="timeline-icon warning">QUI</div>
+                <div class="timeline-content">
+                    <h3>🎯 Quinta</h3>
+                    <p style="font-weight: 700; color: var(--cor-aviso); margin-bottom: 15px;">Preparação Final</p>
+                    <ul>
+                        <li>Foco total em ISLA e JULIA</li>
+                        <li>Beatriz/Rafael: apoiar ativamente</li>
+                        <li>12h-14h: Agendar visitas para sexta/sábado</li>
+                        <li>18h-20h: Último esforço de prospecção</li>
+                    </ul>
+                    <div class="meta-dia">
+                        🎯 META: Pipeline cheio para final de semana
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content">
+                    <h3>💪 Sexta</h3>
+                    <p style="font-weight: 700; color: var(--cor-aviso); margin-bottom: 15px;">Dia Crucial</p>
+                    <ul>
+                        <li>09h-20h: Máximo de visitas presenciais possível</li>
+                        <li>12h-14h: Confirmar TODOS os agendamentos de sábado</li>
+                        <li>18h-20h: Último turno de prospecção</li>
+                    </ul>
+                    <div class="meta-dia">
+                        🎯 META: Preparar sábado decisivo
+                    </div>
+                </div>
+                <div class="timeline-icon warning">SEX</div>
+                <div class="timeline-content"></div>
+            </div>
+
+            <div class="timeline-item fade-in">
+                <div class="timeline-content"></div>
+                <div class="timeline-icon critical">SÁB</div>
+                <div class="timeline-content">
+                    <h3>🏆 SÁBADO - DIA DECISIVO</h3>
+                    <p style="font-weight: 700; color: var(--cor-critico); margin-bottom: 15px;">Melhor Dia para Fechamentos!</p>
+                    <ul>
+                        <li>08h-09h: Confirmar todas as visitas</li>
+                        <li>09h-18h: Atender TODAS as visitas presenciais</li>
+                        <li>14h-18h: Propostas com melhores condições</li>
+                        <li>16h-18h: Fechar negociações pendentes</li>
+                    </ul>
+                    <div class="meta-dia" style="border-left-color: var(--cor-critico);">
+                        🎯 FOCO TOTAL: Converter o máximo possível
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PLANOS INDIVIDUAIS -->
+    <section class="section">
+        <h2 class="section-title">Planos Individuais</h2>
+        <p class="section-subtitle">O que cada vendedor deve fazer</p>
+
+        <!-- RAFAEL -->
+        <div class="plano-individual success fade-in">
+            <div class="plano-header">
+                <h3>RAFAEL</h3>
+                <span class="plano-status success">✅ META BATIDA - 120,44%</span>
+            </div>
+            <div class="plano-situacao">
+                <strong>Situação:</strong> R$ 451.641 realizados | <strong style="color: var(--cor-principal);">4 propostas abertas (R$ 800.000 de potencial!)</strong>
+                <br><strong>Foco:</strong> LIDERANÇA + MAXIMIZAR RESULTADOS
+            </div>
+            <div class="plano-acoes">
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon urgente">🔥</div>
+                    <div class="plano-acao-content">
+                        <h4>PRIORIDADE MÁXIMA</h4>
+                        <p>Fechar as <strong>4 propostas abertas</strong> (ticket médio R$ 200k) = adicional de R$ 800k! Isso levaria você a R$ 1.251.641 (334% da meta individual!). Preparar visitas presenciais e ter 3 opções de condições prontas.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🎯</div>
+                    <div class="plano-acao-content">
+                        <h4>Estratégia de Fechamento</h4>
+                        <p>Com ticket médio de R$ 200k, suas propostas são de alto valor. Focar em atendimento presencial de excelência. Usar senso de urgência: "Só consigo segurar essas condições até quarta-feira".</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🤝</div>
+                    <div class="plano-acao-content">
+                        <h4>Apoio à Equipe (Opcional)</h4>
+                        <p>Se você tiver leads qualificados que não conseguirá trabalhar, considere repassar para ISLA e JULIA. Isso é opcional e depende da sua disponibilidade.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">👔</div>
+                    <div class="plano-acao-content">
+                        <h4>Mentoria</h4>
+                        <p>Se possível, acompanhar Julia na visita agendada. Compartilhar suas técnicas de conversão com a equipe.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🎖️</div>
+                    <div class="plano-acao-content">
+                        <h4>Liderança</h4>
+                        <p>Você é o líder em vendas! Motivar a equipe e fazer análise diária: quem precisa de mais apoio?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEATRIZ -->
+        <div class="plano-individual success fade-in">
+            <div class="plano-header">
+                <h3>BEATRIZ</h3>
+                <span class="plano-status success">✅ META BATIDA - 117,27%</span>
+            </div>
+            <div class="plano-situacao">
+                <strong>Situação:</strong> R$ 439.779 realizados | 1 proposta aberta (R$ 118k)
+                <br><strong>Foco:</strong> FECHAR PROPOSTA + APOIO À EQUIPE
+            </div>
+            <div class="plano-acoes">
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">✅</div>
+                    <div class="plano-acao-content">
+                        <h4>Fechar Proposta</h4>
+                        <p>Fechar a 1 proposta aberta (R$ 118k) para garantir folga sobre a meta. Agendar visita presencial HOJE.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🤝</div>
+                    <div class="plano-acao-content">
+                        <h4>Apoio Opcional a ISLA</h4>
+                        <p>Se você tiver leads qualificados sobrando e ISLA precisar, considere repassar. Isso é <strong>opcional</strong> e você decide.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">⭐</div>
+                    <div class="plano-acao-content">
+                        <h4>Compartilhar Excelência</h4>
+                        <p>Sua taxa de 83% de conversão de agendamentos em visitas é a MELHOR da equipe! Compartilhe suas técnicas de convencimento para visita presencial.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">💪</div>
+                    <div class="plano-acao-content">
+                        <h4>Apoio nas Visitas</h4>
+                        <p>Se tiver disponibilidade, estar presente para apoiar visitas de Julia e Isla. Ajudar nas ligações nos horários nobres (12-14h e 18-20h).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- JULIA -->
+        <div class="plano-individual critical fade-in">
+            <div class="plano-header">
+                <h3>JULIA</h3>
+                <span class="plano-status critical">🚨 CRÍTICO - 44,28%</span>
+            </div>
+            <div class="plano-situacao" style="background: rgba(255, 59, 48, 0.1); border: 2px solid var(--cor-critico);">
+                <strong>Situação:</strong> R$ 166.057 realizados | Falta: <strong style="color: var(--cor-critico);">R$ 208.943</strong>
+                <br><strong>2 propostas abertas (R$ 290k) + 1 agendamento</strong>
+                <br><strong>Foco:</strong> ⚠️ PRIORIDADE MÁXIMA NAS PROPOSTAS
+            </div>
+            <div class="plano-acoes">
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon urgente">🔥</div>
+                    <div class="plano-acao-content">
+                        <h4>URGENTE: Fechar as 2 Propostas</h4>
+                        <p><strong style="color: var(--cor-critico);">Se fechar as 2 propostas abertas (R$ 290k) → você atinge 122% da meta! 🎉</strong> Ligar HOJE e agendar visitas presenciais.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon urgente">📅</div>
+                    <div class="plano-acao-content">
+                        <h4>Visita Agendada</h4>
+                        <p>GARANTIR que a visita agendada FECHE. Preparar 3 opções de condições. Ter tudo pronto antes da visita. Esta pode ser sua venda da virada!</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🏆</div>
+                    <div class="plano-acao-content">
+                        <h4>Sua Vantagem Competitiva</h4>
+                        <p>Você tem a <strong>MELHOR taxa de conversão da equipe (7,14%)</strong>! Aproveite seu momento de alta performance. Foque em CONVERTER as propostas que já tem.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🎯</div>
+                    <div class="plano-acao-content">
+                        <h4>O Que Precisa Fazer</h4>
+                        <p>Você SÓ precisa executar bem! Feche as 2 propostas = meta batida! Backup: Se 1 cair, faça follow-up de leads antigos para 1 venda extra.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🤝</div>
+                    <div class="plano-acao-content">
+                        <h4>Aceitar Apoio (Opcional)</h4>
+                        <p>Se Beatriz ou Rafael tiverem leads qualificados disponíveis e quiserem repassar, aceite. Mas seu foco principal são as propostas que JÁ tem!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ISLA -->
+        <div class="plano-individual critical fade-in">
+            <div class="plano-header">
+                <h3>ISLA</h3>
+                <span class="plano-status critical">🚨 CRÍTICO - 31,63%</span>
+            </div>
+            <div class="plano-situacao" style="background: rgba(255, 59, 48, 0.1); border: 2px solid var(--cor-critico);">
+                <strong>Situação:</strong> R$ 118.612 realizados | Falta: <strong style="color: var(--cor-critico);">R$ 256.388</strong>
+                <br><strong>1 proposta aberta (R$ 118k)</strong>
+                <br><strong>Foco:</strong> ⚠️ PRIORIDADE MÁXIMA - VOLUME DE TRABALHO
+            </div>
+            <div class="plano-acoes">
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon urgente">🔥</div>
+                    <div class="plano-acao-content">
+                        <h4>URGENTE: Fechar Proposta</h4>
+                        <p>Fechar a 1 proposta aberta (R$ 118k) IMEDIATAMENTE. Ligar HOJE e agendar visita presencial o mais rápido possível!</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon urgente">🎯</div>
+                    <div class="plano-acao-content">
+                        <h4>META Clara - Novos Clientes</h4>
+                        <p><strong>Após fechar proposta, precisa de mais 1-2 vendas = BATE META!</strong> Veja na seção "Projeções" acima os números exatos que precisa fazer.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">📞</div>
+                    <div class="plano-acao-content">
+                        <h4>Volume de Ligações</h4>
+                        <p>Meta: <strong>103 discadas POR DIA</strong> (50 de manhã, 53 à tarde). Focar nos horários 12-14h e 18-20h que têm maior conversão.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🏃</div>
+                    <div class="plano-acao-content">
+                        <h4>Volume de Visitas Presenciais</h4>
+                        <p>Agendar <strong>4-5 visitas presenciais POR DIA</strong>. Você precisa de 6 visitas esta semana para garantir 1-2 fechamentos. FOCO EM ATENDIMENTO PRESENCIAL!</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🤝</div>
+                    <div class="plano-acao-content">
+                        <h4>Aceitar Leads (Opcional)</h4>
+                        <p>Se Beatriz ou Rafael tiverem leads qualificados disponíveis e quiserem repassar, aceite. Mas não dependa disso - seu foco é PROSPECTAR ATIVAMENTE.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">💪</div>
+                    <div class="plano-acao-content">
+                        <h4>Follow-up Agressivo</h4>
+                        <p>Follow-up de TODOS os contatos dos últimos 30 dias. Alguém que disse "não" há 20 dias pode dizer "sim" hoje. Ligar para TODOS novamente.</p>
+                    </div>
+                </div>
+                <div class="plano-acao-item">
+                    <div class="plano-acao-icon">🎯</div>
+                    <div class="plano-acao-content">
+                        <h4>Preparação para Visitas</h4>
+                        <p>Ter 3-4 opções de condições (entrada/parcelas) prontas ANTES de cada visita presencial. Quanto mais preparada, maior a chance de fechar!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÁTICAS -->
+    <section class="section section-dark">
+        <h2 class="section-title">Táticas Específicas</h2>
+        <p class="section-subtitle">Como Converter Mais Esta Semana</p>
+
+        <div class="taticas-grid">
+            <div class="tatica-card fade-in">
+                <div class="tatica-icon">🎯</div>
+                <h3>Script para Propostas</h3>
+                <p><em>"Oi [Nome], consegui uma condição especial com a administradora que só posso segurar até quarta-feira. Podemos agendar uma visita presencial para eu te mostrar? Tenho horários amanhã de manhã e à tarde."</em></p>
+            </div>
+
+            <div class="tatica-card fade-in">
+                <div class="tatica-icon">⏰</div>
+                <h3>Senso de Urgência</h3>
+                <p>Sempre criar escassez: "Só consigo segurar essas condições até [data]", "Temos apenas X cotas disponíveis nessa faixa", "Preciso confirmar com você até [dia]".</p>
+            </div>
+
+            <div class="tatica-card fade-in">
+                <div class="tatica-icon">💰</div>
+                <h3>Flexibilidade na Proposta</h3>
+                <p>Ter 3 opções prontas de entrada/parcelas. O importante é bater a meta da equipe! Ajustar condições conforme necessário durante a visita presencial.</p>
+            </div>
+
+            <div class="tatica-card fade-in">
+                <div class="tatica-icon">🏃</div>
+                <h3>Foco em Atendimento Presencial</h3>
+                <p>SEMPRE convidar para visita presencial na loja. Meta: 2-3 visitas presenciais agendadas por vendedor por dia. Confirmar por ligação 2x (dia anterior + 2h antes).</p>
+            </div>
+
+            <div class="tatica-card fade-in">
+                <div class="tatica-icon">📱</div>
+                <h3>WhatsApp (Apenas Casos Extremos)</h3>
+                <p>Usar WhatsApp SOMENTE em casos extremos quando o cliente não puder vir presencialmente. O foco sempre é trazer o cliente para a loja!</p>
+            </div>
+
+            <div class="tatica-card fade-in">
+                <div class="tatica-icon">🤝</div>
+                <h3>Redistribuição de Leads (Opcional)</h3>
+                <p>Beatriz/Rafael podem repassar leads qualificados para Isla/Julia SE quiserem e tiverem disponível. Isso é <strong>opcional</strong> e não obrigatório!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="cta-final">
+        <h2>Vamos Fazer Acontecer! 🚀</h2>
+        <p>Temos 5 dias</p>
+        <p>Temos 8 propostas prontas (R$ 1.326.000)</p>
+        <p>Temos potencial de R$ 2,5 milhões</p>
+        <div style="font-size: clamp(3rem, 6vw, 5rem); font-weight: 900; margin: 60px 0;">
+            A META É NOSSA!
+        </div>
+        <div class="frase-motivacional">
+            "O sucesso é a soma de pequenos esforços<br>repetidos dia após dia."
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade in on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Progress bar animation
+        window.addEventListener('load', () => {
+            const progressFill = document.querySelector('.progress-fill');
+            if (progressFill) {
+                progressFill.style.width = '78.41%';
+            }
+        });
+    </script>
+</body>
+</html>
